@@ -1,9 +1,10 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import YahooFinance from "yahoo-finance2";
+import YahooFinanceModule from "yahoo-finance2";
 
-// v3 requires instantiation
-const yahooFinance = new (YahooFinance as any)();
+// v3 requires instantiation — handle both ESM and CJS bundled forms
+const YFClass = (YahooFinanceModule as any).default || YahooFinanceModule;
+const yahooFinance = typeof YFClass === 'function' ? new YFClass() : YFClass;
 
 export async function registerRoutes(
   httpServer: Server,
